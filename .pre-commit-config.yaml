@@ -1,14 +1,22 @@
-# See https://pre-commit.com for more information
 # See https://pre-commit.com/hooks.html for more hooks
+# Run `pre-commit autoupdate` to update the versions in this file
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.4.0  # pick a git hash / tag to point to (main gives a warning)
+    rev:  v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-added-large-files
+        args: [ '--maxkb=4096' ]
+  - repo: https://github.com/efrecon/pre-commit-hook-branch-check
+    rev: v0.4.0
+    hooks:
+      - id: branch-check
+        args:
+          - --deny=^(master|main)$
+          - --allow=^(revert-\d+-)?(feature|fix)\/.*?$
   - repo: https://github.com/pycqa/flake8
-    rev:  6.0.0  # pick a git hash / tag to point to (main gives a warning)
+    rev:  7.3.0
     hooks:
       - id: flake8
         args: ["--ignore=E501", "--filename=*.py,scripts/*"]
@@ -16,7 +24,7 @@ repos:
     hooks:
       - id: pytest-check
         name: pytest-check
-        entry: pytest -m "not slow"
+        entry: pytest -m "not slow" tests/
         language: system
         pass_filenames: false
         always_run: true
