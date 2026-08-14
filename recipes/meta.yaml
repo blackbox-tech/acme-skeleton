@@ -12,17 +12,24 @@ source:
 
 requirements:
   host:
-    - python=3.13
+    - python=3.14
     - setuptools
   build:
     - python=3.13
     - setuptools
+    - gxx
     - {{ compiler("cxx") }}
     - make
-    - boost
+    - libboost
+    - libboost-headers
     - pybind11
   run:
-    - python=3.13
+    - python=3.14
+    - {{ compiler("cxx") }}
+    - make
+    - libboost
+    - libboost-headers
+    - pybind11
     - pytest
     - pytest-mock
     - pytest-asyncio
@@ -35,6 +42,7 @@ test:
     - tests/test_*.py
   requires:
     - make
+    - libboost
     - pytest
     - pytest-mock
     - pytest-asyncio
